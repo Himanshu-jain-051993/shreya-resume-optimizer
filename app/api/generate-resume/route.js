@@ -56,6 +56,60 @@ function categorizeSkill(skill) {
   return 'talent_acquisition';
 }
 
+function isValidSkill(skill) {
+  if (!skill) return false;
+  const s = skill.trim().toLowerCase();
+  
+  // Rule 4: Reject metrics, outcomes, or candidate feedback
+  if (/\d/.test(s) || s.includes('%') || s.includes('+')) return false;
+  if (
+    s.includes('satisfaction') || 
+    s.includes('reduction') || 
+    s.includes('improvement') || 
+    s.includes('turnaround') || 
+    s.includes('outcomes') ||
+    s.includes('metrics') && !s.includes('reporting') && !s.includes('analytics')
+  ) {
+    return false;
+  }
+  
+  // Banned lists:
+  // Role labels
+  const roleLabels = [
+    'talent acquisition manager', 'recruiter', 'hr business partner', 
+    'people manager', 'learning operations analyst', 'hr executive', 
+    'hr trainee'
+  ];
+  if (roleLabels.includes(s) || s.endsWith(' analyst') || s.endsWith(' specialist') || s.endsWith(' manager') || s.endsWith(' executive') || s.endsWith(' partner')) {
+    return false;
+  }
+  
+  // Mindsets/traits
+  const traits = [
+    'continuous improvement', 'cross-functional', 'knowledge sharing', 
+    'distributed teams', 'leadership', 'strategic thinking', 'problem solving', 
+    'communication', 'team player', 'time management', 'active listening',
+    'collaboration', 'adaptability'
+  ];
+  if (traits.some(t => s.includes(t))) return false;
+  
+  // Vague descriptors & jargon
+  const vague = [
+    'talent strategy', 'human resources', 'people management', 'workforce optimisation', 
+    'recruitment operations', 'hiring strategy', 'embedded domain hiring', 'domain hiring'
+  ];
+  if (vague.some(v => s === v || s.includes(v))) return false;
+  
+  // Responsibility phrases
+  const responsibilityPhrases = [
+    'managing candidates', 'working with', 'coordinating interviews', 'candidate communications',
+    'handling candidates', 'screening resumes', 'sourcing candidates'
+  ];
+  if (responsibilityPhrases.some(r => s.includes(r))) return false;
+  
+  return true;
+}
+
 function getOpeningVerb(bulletStr) {
   if (!bulletStr) return '';
   const clean = bulletStr.replace(/\*\*/g, '').trim();
@@ -270,9 +324,9 @@ Return ONLY the corrected "experience" JSON block. No markdown wrapper, no other
     }
 
     // Now, merge parsed Claude output with the base resume to construct full ResumeJSON
-    const talentAcquisition = parseSkills(parsed.skills?.talent_acquisition);
-    const hrOperations = parseSkills(parsed.skills?.hr_operations);
-    const technicalTools = parseSkills(parsed.skills?.technical_tools);
+    const talentAcquisition = parseSkills(parsed.skills?.talent_acquisition).filter(isValidSkill);
+    const hrOperations = parseSkills(parsed.skills?.hr_operations).filter(isValidSkill);
+    const technicalTools = parseSkills(parsed.skills?.technical_tools).filter(isValidSkill);
 
     // Guardrail: Ensure every selected keyword is present in the resume.
     // If a keyword is not found in summary, experience bullets, or existing skills list, append it to the appropriate skills category.
@@ -298,7 +352,7 @@ Return ONLY the corrected "experience" JSON block. No markdown wrapper, no other
           ...technicalTools
         ].some(s => s.toLowerCase().includes(kwLower) || kwLower.includes(s.toLowerCase()));
 
-        if (!inText && !inSkills) {
+        if (!inText && !inSkills && isValidSkill(kw)) {
           // Find category to append
           const category = categorizeSkill(kw);
           if (category === 'technical_tools') {

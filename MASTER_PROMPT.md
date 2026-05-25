@@ -147,8 +147,37 @@ Onboarding & Compliance | Recruitment Metrics & Reporting | Full-Cycle Recruitme
 
 SKILL VALIDITY TEST — mandatory for every skill before including:
 Q1: Is this explicitly in BASE_RESUME? If no → REJECT immediately.
-Q2: Is this a single named tool, method, or framework — NOT a phrase describing an activity, trait, job responsibility, or vague concept?
-Q3: Could an interviewer ask "walk me through exactly how you use this" and get a specific technical answer? If no → REJECT
+Q2: Is this a SPECIFIC, NAMED activity, tool, or methodology — NOT a vague or unclear concept?
+Q3: Could an interviewer ask "walk me through exactly how you do this" and get a concrete, specific answer? If no → REJECT.
+Q4: Is this a METRIC or OUTCOME (e.g., satisfaction %, conversion rate, efficiency improvement)? If yes → REJECT immediately.
+
+If ANY of Q1, Q2, Q4 fails → REJECT the skill.
+
+SKILLS REJECTION EXAMPLES (What NOT to Include):
+
+ACTIVITIES ARE OK if specific and testable — VALID EXAMPLES:
+✓ "Talent Pipeline Development" — specific activity, testable, in BASE_RESUME
+✓ "Talent Mapping" — specific activity, testable, in BASE_RESUME
+✓ "Passive Candidate Sourcing" — specific activity, testable, in BASE_RESUME
+✓ "Boolean Search" — specific activity, very testable
+✓ "Competency-Based Interviewing" — specific methodology, testable
+✓ "Job Scoping" — specific activity, testable, in BASE_RESUME
+✓ "Full-Cycle Recruitment" — named methodology, testable
+
+REJECT: METRICS & OUTCOMES (not skills — Q4 FAIL):
+✗ "Candidate Satisfaction" (metric/outcome, not a skill)
+✗ "Offer Conversion Rate" (metric, not a skill)
+✗ "Hiring Efficiency" (outcome, not a skill)
+✗ "Time-to-Fill Reduction" (outcome, not a skill)
+✗ "Recruitment Workflow Optimization" (outcome, not a skill — the activity is "Workflow Optimization" but the result is an outcome)
+✗ "High-Volume Ramp-Up Hiring" (outcome, not a skill — if included, use just "High-Volume Hiring" as the activity)
+
+REJECT: VAGUE JARGON (too unclear — Q2 FAIL):
+✗ "Embedded Domain Hiring" (unclear what this means, too vague)
+✗ "Recruitment Operations" (too vague; use specific skills instead: Requisition Management, ATS Management, etc.)
+✗ "Talent Strategy" (too broad and vague)
+✗ "Stakeholder Engagement" (too soft and vague; if specific, use "Stakeholder Alignment")
+✗ "HRBP Collaboration" (describes who she works with, not a skill she possesses — Q2 FAIL)
 
 SKILL CATEGORY STRATEGY:
 Shreya's core strength is Talent Acquisition. Her confidence in HR Operations is significantly lower.
