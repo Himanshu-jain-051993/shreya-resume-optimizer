@@ -1,0 +1,166 @@
+{
+  "candidate": {
+    "name": "Shreya Palit",
+    "tagline": "Talent Acquisition Specialist  |  Full-Cycle Recruitment  |  IT & Non-Tech Hiring  |  Employer Branding",
+    "contact": {
+      "email": "shreyapalit7@gmail.com",
+      "phone": "+91 8603 666 537",
+      "location": "Bangalore, India",
+      "linkedin": "linkedin.com/in/shreya-palit-59b5471a7",
+      "linkedin_url": "https://linkedin.com/in/shreya-palit-59b5471a7"
+    }
+  },
+  "summary": "HR professional with 2+ years of full-cycle talent acquisition experience across high-growth startups and enterprise environments. Proven ability to manage 50+ simultaneous roles with 95%+ candidate satisfaction, support a 500+ store expansion strategy, and deliver a 20% reduction in time-to-hire through structured process optimisation. Experienced in non-tech, SDE, and Product Manager hiring across Executive to Director levels, with strong ATS proficiency and data-driven reporting.",
+  "experience": [
+    {
+      "id": "jumbotail",
+      "title": "People Experience Associate",
+      "contract": false,
+      "company": "Jumbotail",
+      "location": "Bangalore",
+      "start": "August 2025",
+      "end": "Present",
+      "bullets": [
+        {
+          "text": "Managed end-to-end recruitment across 50+ simultaneous requisitions including senior leadership positions, partnering with hiring managers from intake briefing through offer rollout and onboarding.",
+          "bold_phrases": ["end-to-end recruitment", "50+ simultaneous requisitions"]
+        },
+        {
+          "text": "Built proactive talent pipelines through talent mapping and passive sourcing, supporting headcount planning for the J24 B2C 500+ store expansion strategy.",
+          "bold_phrases": ["headcount planning for the J24 B2C 500+ store expansion strategy"]
+        },
+        {
+          "text": "Conducted 50+ competency-based behavioral interviews using a structured evaluation framework, maintaining 95%+ candidate satisfaction scores through transparent, timely communication.",
+          "bold_phrases": ["50+ competency-based behavioral interviews", "95%+ candidate satisfaction scores"]
+        },
+        {
+          "text": "Partnered with hiring managers across business and tech functions for role intake briefings, job scoping, and evaluation calibration, ensuring alignment between talent strategy and business hiring goals.",
+          "bold_phrases": ["role intake briefings, job scoping, and evaluation calibration"]
+        },
+        {
+          "text": "Led non-technical B2B and B2C recruitment from Executive to Director level, sourcing via LinkedIn Recruiter and Naukri using Boolean search, and managing the end-to-end recruitment lifecycle through the ATS.",
+          "bold_phrases": ["non-technical B2B and B2C recruitment from Executive to Director level"]
+        },
+        {
+          "text": "Delivered end-to-end hiring for Software Development Engineer and Product Manager roles, assessing technical depth and product thinking across multi-round panels with engineering and business stakeholders.",
+          "bold_phrases": ["Software Development Engineer and Product Manager roles"]
+        }
+      ]
+    },
+    {
+      "id": "deloitte",
+      "title": "Learning Operations Analyst",
+      "contract": true,
+      "company": "Deloitte (SourceOne)",
+      "location": "Bangalore",
+      "start": "November 2024",
+      "end": "January 2025",
+      "bullets": [
+        {
+          "text": "Delivered training programs for offshore clients across multiple organisational levels, improving program relevance through structured feedback integration and continuous iteration on content.",
+          "bold_phrases": ["structured feedback integration"]
+        },
+        {
+          "text": "Leveraged Tableau dashboards and Cornerstone LMS to track learner performance metrics, identifying skill gaps and optimising training content delivery for measurable outcomes.",
+          "bold_phrases": ["Tableau dashboards and Cornerstone LMS"]
+        },
+        {
+          "text": "Improved reporting accuracy and learning outcomes by 15% through data-driven HR analytics and targeted process optimisation recommendations across program cycles.",
+          "bold_phrases": ["reporting accuracy and learning outcomes by 15%"]
+        }
+      ]
+    },
+    {
+      "id": "aditya_birla",
+      "title": "HR Executive",
+      "contract": false,
+      "company": "Aditya Birla Housing Finance",
+      "location": "Bangalore",
+      "start": "May 2024",
+      "end": "October 2024",
+      "bullets": [
+        {
+          "text": "Screened 100+ resumes and conducted 60+ structured interviews, maintaining detailed evaluation and compliance documentation for hiring team reference and audit readiness.",
+          "bold_phrases": ["100+ resumes and conducted 60+ structured interviews"]
+        },
+        {
+          "text": "Coordinated interview scheduling for 40+ candidates across multi-round processes, achieving a 95% on-time execution rate while managing competing stakeholder availability.",
+          "bold_phrases": ["40+ candidates across multi-round processes", "95% on-time execution rate"]
+        },
+        {
+          "text": "Managed pre-boarding and onboarding documentation for 25+ new hires, ensuring regulatory compliance and smooth organisational entry across all administrative requirements.",
+          "bold_phrases": ["25+ new hires"]
+        },
+        {
+          "text": "Maintained real-time candidate pipeline tracking through ATS, delivering weekly recruitment metrics and hiring progress dashboards to management for data-driven decision-making.",
+          "bold_phrases": ["weekly recruitment metrics and hiring progress dashboards"]
+        }
+      ]
+    },
+    {
+      "id": "tata_steel",
+      "title": "HR Trainee",
+      "contract": false,
+      "company": "Tata Steel",
+      "location": "Jamshedpur",
+      "start": "May 2023",
+      "end": "July 2023",
+      "bullets": [
+        {
+          "text": "Drafted 8+ comprehensive job descriptions aligned with competency frameworks and employer branding standards, supporting structured requisition management across departments.",
+          "bold_phrases": ["8+ comprehensive job descriptions"]
+        },
+        {
+          "text": "Reduced time-to-fill by 20% through interview scheduling optimisation and systematic recruitment process streamlining across multiple hiring functions.",
+          "bold_phrases": ["time-to-fill by 20%"]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "talent_acquisition": [
+      "Full-Cycle Recruitment",
+      "High-Volume Hiring",
+      "Talent Pipeline Development",
+      "Boolean Search",
+      "Passive Candidate Sourcing",
+      "Talent Mapping",
+      "Competency-Based Interviewing",
+      "Offer Negotiation",
+      "Onboarding & Compliance"
+    ],
+    "hr_operations": [
+      "Requisition Management",
+      "Headcount Planning",
+      "Recruitment Funnel Management",
+      "Stakeholder Management",
+      "Candidate Experience",
+      "Employer Branding",
+      "Recruitment Metrics & Reporting",
+      "HR Analytics",
+      "Process Optimisation"
+    ],
+    "technical_tools": [
+      "Applicant Tracking Systems (ATS)",
+      "LinkedIn Recruiter",
+      "Naukri",
+      "Tableau",
+      "Cornerstone LMS",
+      "Microsoft Excel"
+    ]
+  },
+  "education": [
+    {
+      "degree": "Master of Business Administration in Human Resource Management",
+      "institution": "Christ University",
+      "location": "Bangalore",
+      "year": "2024"
+    },
+    {
+      "degree": "Bachelor of Arts in Journalism and Mass Communication",
+      "institution": "Adamas University",
+      "location": "Kolkata",
+      "year": "2022"
+    }
+  ]
+}
