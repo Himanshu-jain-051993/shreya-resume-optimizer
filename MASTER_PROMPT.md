@@ -274,10 +274,25 @@ MANDATORY OUTCOME METRIC REQUIREMENT:
   - Time/speed: 30% faster, reduced by 20% (e.g., "reduced time-to-fill by 20%")
   - Quality: consistency improved, decision quality (must be coupled with an explicit, traceable percentage or quantity metric)
 
-METRIC SOURCING (Priority order):
-1. Use explicit metrics from BASE_RESUME for that employer (FIRST PRIORITY)
-2. Reuse existing metrics from same employer (if reuse is semantically natural)
-3. If neither available → Add conservative inferred metric (see section below)
+METRIC REPETITION RULE (CRITICAL):
+- Each explicit metric from BASE_RESUME can be used in AT MOST ONE bullet per employer.
+- NEVER repeat the same metric outcome across multiple bullets in the same employer section.
+- Example: "15% improvement in learning outcomes" appears in Deloitte → can only be in ONE Deloitte bullet.
+- If other bullets need metrics, use CONSERVATIVE INFERRED METRICS based on that bullet's activity.
+- Repeating the same metric multiple times makes the resume look weak and untrustworthy.
+
+EXAMPLE of WRONG (all 3 using 15%):
+- B1: "...contributing to 15% improvement in learning outcomes"
+- B2: "...contributing to 15% improvement in learning outcomes"
+- B3: "...supporting the 15% learning outcomes improvement initiative"
+
+EXAMPLE of CORRECT:
+- B1: "Coordinated delivery, **improving program relevance** through feedback integration"
+  (conservative metric: program quality improved)
+- B2: "Leveraged Tableau and LMS, **contributing to 15% improvement in learning outcomes**"
+  (explicit metric: ONE use only)
+- B3: "Executed process optimisation, **improving reporting accuracy** and operational efficiency"
+  (conservative metric: data visibility/accuracy improved)
 
 If a base resume bullet does not have a metric, you MUST rewrite or combine it to integrate one of the existing, verified metrics from the SAME employer in the BASE_RESUME.
   - For Jumbotail bullets, associate/reuse the '50+ simultaneous requisitions', '95%+ candidate satisfaction', or '500+ store expansion' metrics.

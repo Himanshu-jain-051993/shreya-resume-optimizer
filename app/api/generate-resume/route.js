@@ -183,6 +183,49 @@ function checkMissingMetrics(experience) {
   return Object.keys(missing).length > 0 ? missing : null;
 }
 
+function checkMetricRepetitions(experience) {
+  if (!experience) return null;
+  const repetitions = {};
+  
+  const explicitMetrics = {
+    jumbotail: ['50+', '95%', '500+'],
+    deloitte: ['15%'],
+    aditya_birla: ['100+', '60+', '40+', '25%', '95%'],
+    tata_steel: ['20%', '8+']
+  };
+
+  for (const employer in explicitMetrics) {
+    const bullets = experience[employer];
+    if (!Array.isArray(bullets)) continue;
+
+    const metricsToSearch = explicitMetrics[employer];
+    const metricCounts = {};
+
+    for (const b of bullets) {
+      const text = typeof b === 'string' ? b : (b.bullet || b.text || '');
+      
+      metricsToSearch.forEach(metric => {
+        if (text.includes(metric)) {
+          metricCounts[metric] = (metricCounts[metric] || 0) + 1;
+        }
+      });
+    }
+
+    const dups = [];
+    for (const metric in metricCounts) {
+      if (metricCounts[metric] > 1) {
+        dups.push(metric);
+      }
+    }
+
+    if (dups.length > 0) {
+      repetitions[employer] = dups;
+    }
+  }
+
+  return Object.keys(repetitions).length > 0 ? repetitions : null;
+}
+
 function extractJson(text) {
   const match = text.match(/```json\s*([\s\S]*?)\s*```/);
   if (match) {
@@ -245,13 +288,14 @@ ${JSON.stringify(baseResume, null, 2)}
       return NextResponse.json({ error: `Failed to parse Claude resume output as JSON. Output: ${outputText}` }, { status: 500 });
     }
 
-    // Post-processing validation: Ensure NO DUPLICATE OPENING VERBS and NO MISSING METRICS per employer section
+    // Post-processing validation: Ensure NO DUPLICATE OPENING VERBS, NO MISSING METRICS, and NO REPETITIVE EXPLICIT METRICS per employer section
     try {
       const duplicateReport = checkDuplicates(parsed.experience);
       const missingReport = checkMissingMetrics(parsed.experience);
+      const repetitionReport = checkMetricRepetitions(parsed.experience);
 
-      if (duplicateReport || missingReport) {
-        console.log('Validation issues found in experience. Duplicates:', duplicateReport, 'Missing metrics:', missingReport);
+      if (duplicateReport || missingReport || repetitionReport) {
+        console.log('Validation issues found in experience. Duplicates:', duplicateReport, 'Missing metrics:', missingReport, 'Repetitions:', repetitionReport);
         
         let issueDescription = '';
         if (duplicateReport) {
@@ -269,6 +313,11 @@ To fix this, you must rewrite these specific bullets to integrate one of the ver
 - Tata Steel: associate/integrate '20% time-to-fill reduction' or '8+ job descriptions'.
 Alternatively, if no direct metric fits, you can use a conservative, defensible metric derived from the keyword context (e.g., 'improved hiring manager decision consistency', 'reducing process cycle time', 'optimized ATS workflows', 'regulatory compliance with zero audit exceptions', etc.).
 Do NOT invent arbitrary new numbers. Rewrite the sentences to naturally include a valid metric from the base resume or a defensible conservative metric.\n\n`;
+        }
+        if (repetitionReport) {
+          issueDescription += `3. REPETITIVE EXPLICIT METRICS: Each explicit metric from Shreya's BASE_RESUME can appear in AT MOST ONE bullet per employer. Under the same employer, you must not repeat any of the explicit base resume metrics. Other bullets in the same employer section must use conservative inferred metrics.
+Repetitions found: ${JSON.stringify(repetitionReport, null, 2)}
+Please change the repeated metrics in these bullets to use defensible conservative metrics (e.g., 'improved hiring manager decision consistency', 'streamlined recruitment workflows', 'reducing process cycle time', 'optimized ATS workflows', etc.) instead of repeating the same explicit base resume metric.\n\n`;
         }
 
         const fixPrompt = `
